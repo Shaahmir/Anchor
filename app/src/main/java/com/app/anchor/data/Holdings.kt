@@ -1,10 +1,21 @@
 package com.app.anchor.data
 
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import java.util.UUID
+
+@Entity(tableName = "holdings_table")
 data class Holdings(
-    val id: String,
+    @PrimaryKey
+    val id: String = UUID.randomUUID().toString(),
+    @ColumnInfo(name = "ticker")
     val ticker: String,
+    @ColumnInfo(name = "quantity")
     val quantity: Int,
+    @ColumnInfo(name = "category")
     val category: String,
+    @ColumnInfo(name = "buy_price")
     val buyPrice: String
 )
 

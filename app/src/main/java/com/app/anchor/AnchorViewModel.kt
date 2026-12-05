@@ -5,10 +5,17 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.app.anchor.data.AnchorRepository
+import com.app.anchor.data.Holdings
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 
-class AnchorViewModel : ViewModel() {
+class AnchorViewModel(
+    private val anchorRepository : AnchorRepository = AppGraph.anchorRepository
+) : ViewModel() {
     var tickerState by mutableStateOf("")
-    var quantityState by mutableStateOf("0")
+    var quantityState by mutableStateOf("")
     var categoryState by mutableStateOf("")
     var buyPriceState by mutableStateOf("")
 
@@ -26,5 +33,34 @@ class AnchorViewModel : ViewModel() {
 
     fun onBuyPriceUpdate(value: String){
         buyPriceState = value
+    }
+
+    lateinit var getHoldings: Flow<List<Holdings>>
+
+    init {
+        viewModelScope.launch {
+            getHoldings = anchorRepository.getHoldings()
+        }
+    }
+
+    fun insertHolding(holding: Holdings){
+        viewModelScope.launch {
+            anchorRepository.insertHolding(holding = holding)
+        }
+    }
+
+    fun getHolding(id: String) = anchorRepository.getHolding(id)
+
+    fun updateHolding(holding: Holdings){
+        viewModelScope.launch {
+            anchorRepository.updateHolding(holding = holding)
+        }
+    }
+
+    fun deleteHolding(holding: Holdings){
+        viewModelScope.launch {
+            anchorRepository.deleteHolding(holding = holding)
+            getHoldings = anchorRepository.getHoldings()
+        }
     }
 }
