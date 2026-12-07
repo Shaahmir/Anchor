@@ -16,7 +16,9 @@ data class Holdings(
     @ColumnInfo(name = "category")
     val category: String,
     @ColumnInfo(name = "buy_price")
-    val buyPrice: String
+    val buyPrice: Double,
+    @ColumnInfo(name = "currency")
+    val currency: String
 )
 
 object DummyData {
@@ -26,28 +28,32 @@ object DummyData {
             ticker = "NVDA",
             quantity = 20,
             category = "Stock",
-            buyPrice = "$156"
+            buyPrice = 156.45,
+            currency = "$"
         ),
         Holdings(
             id = "2",
             ticker = "AAPL",
             quantity = 15,
             category = "Stock",
-            buyPrice = "$389"
+            buyPrice = 389.00,
+            currency = "$"
         ),
         Holdings(
             id = "3",
             ticker = "VOO",
             quantity = 30,
             category = "ETF",
-            buyPrice = "$534"
+            buyPrice = 534.32,
+            currency = "$"
         ),
         Holdings(
             id = "4",
             ticker = "ANT",
             quantity = 120,
             category = "Stock",
-            buyPrice = "$78"
+            buyPrice = 78.23,
+            currency = "$"
         )
     )
 }

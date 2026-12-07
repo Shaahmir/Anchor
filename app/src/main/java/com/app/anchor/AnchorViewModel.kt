@@ -1,6 +1,7 @@
 package com.app.anchor
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -15,15 +16,16 @@ class AnchorViewModel(
     private val anchorRepository : AnchorRepository = AppGraph.anchorRepository
 ) : ViewModel() {
     var tickerState by mutableStateOf("")
-    var quantityState by mutableStateOf("")
+    var quantityState by mutableStateOf<Int?>(null)
     var categoryState by mutableStateOf("")
-    var buyPriceState by mutableStateOf("")
+    var buyPriceState by mutableStateOf<Double?>(null)
+    var currencyState by mutableStateOf("")
 
     fun onTickerUpdate(value: String){
         tickerState = value
     }
 
-    fun onQuantityUpdate(value: String){
+    fun onQuantityUpdate(value: Int?){
         quantityState = value
     }
 
@@ -31,8 +33,12 @@ class AnchorViewModel(
         categoryState = value
     }
 
-    fun onBuyPriceUpdate(value: String){
+    fun onBuyPriceUpdate(value: Double?){
         buyPriceState = value
+    }
+
+    fun onCurrencyUpdate(value: String){
+        currencyState = value
     }
 
     lateinit var getHoldings: Flow<List<Holdings>>
